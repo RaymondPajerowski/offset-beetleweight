@@ -7,10 +7,7 @@ namespace StateMachine
         State currentState = State::Booting;
 
         bool enterFailsafe(){
-            if(!Radio::isConnected()){
-                return true;
-            }
-            return false;
+            return !Radio::isConnected();
         }
     }
 
@@ -28,7 +25,7 @@ namespace StateMachine
         else{
             currentState = State::Disabled;
         }
-        }
+    }
 
 
     State getState(){

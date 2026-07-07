@@ -1,12 +1,15 @@
 #include "robot.h"
-#include "state_machine.h"  
+#include "safety/state_machine.h"
+#include "inputs/radio.h"  
 
 void Robot::init() {  
-  // Other inits
+  Radio::init();
 
   StateMachine::init();
 }
 
 void Robot::update() {
+    Radio::update();
+    
     StateMachine::update();
 }
